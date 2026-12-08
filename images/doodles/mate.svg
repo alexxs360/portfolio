@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 70 220">
+<defs>
+<linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#3a1d05"/><stop offset=".3" stop-color="#8a4a12"/><stop offset=".42" stop-color="#e3a25a" stop-opacity=".9"/><stop offset=".55" stop-color="#8a4a12"/><stop offset="1" stop-color="#2e1604"/></linearGradient>
+<linearGradient id="l" x1="0" x2="1"><stop offset="0" stop-color="#c9b14a"/><stop offset=".45" stop-color="#fff3a8"/><stop offset="1" stop-color="#b39a35"/></linearGradient>
+</defs>
+<rect x="25" y="4" width="20" height="10" rx="2" fill="#d9d9d9"/><path d="M25 8 h20" stroke="#999" stroke-width="1.5" stroke-dasharray="2 2"/>
+<path d="M27 14 h16 v46 q0 14 14 28 q6 6 6 18 v100 q0 6 -6 6 h-44 q-6 0 -6 -6 v-100 q0 -12 6 -18 q14 -14 14 -28 z" fill="url(#g)"/>
+<rect x="27" y="22" width="16" height="10" fill="url(#l)"/>
+<rect x="7" y="118" width="56" height="62" fill="url(#l)"/>
+<text x="35" y="150" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="15" fill="#1a1a1a">MATE</text>
+<path d="M14 160 h42" stroke="#1a1a1a" stroke-width="2"/>
+<circle cx="35" cy="168" r="3" fill="#1a1a1a"/>
+<path d="M18 100 q2 40 0 80" stroke="#fff" stroke-opacity=".25" stroke-width="4" fill="none" stroke-linecap="round"/>
+</svg>

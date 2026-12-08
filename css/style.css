@@ -64,9 +64,10 @@ main:focus{outline:none}
 .nav-home{display:none}
 /* ---------- Menü als Seitenspalte (breite Bildschirme) ---------- */
 @media (min-width:1200px){
-  body{padding-left:220px}
-  .topbar{position:fixed;left:0;top:0;bottom:0;width:220px;background:transparent;border:0}
-  .topbar .wrap{width:auto;margin:0;padding:28px 0 28px 48px;display:flex;flex-direction:column;align-items:flex-start;gap:36px;min-height:0;height:100%}
+  body{padding-left:27vw;padding-right:40px}
+  .wrap,.hero{width:100%;max-width:1500px;margin-left:0;margin-right:auto}
+  .topbar{position:fixed;left:0;top:0;bottom:0;width:27vw;background:transparent;border:0}
+  .topbar .wrap{width:auto;margin:0;padding:28px 0 28px 64px;display:flex;flex-direction:column;align-items:flex-start;gap:36px;min-height:0;height:100%}
   .topbar nav{width:100%}
   .nav{flex-direction:column;gap:4px}
   .nav-home{display:block}
@@ -383,7 +384,7 @@ img.plain{background:transparent}
 .skills-intro .block-title{margin-bottom:clamp(20px,2.4vw,32px)}
 .side-art{display:none}
 @media (min-width:1200px){
-  .side-art{display:block;position:fixed;left:44px;bottom:48px;width:130px;height:150px;pointer-events:none}
+  .side-art{display:block;position:fixed;left:56px;bottom:48px;width:130px;height:150px;pointer-events:none}
   .side-art img:first-child{position:absolute;width:50px;left:24px;top:30px;transform:rotate(-38deg);filter:drop-shadow(0 10px 14px rgba(0,0,0,.6))}
   .side-art img:last-child{position:absolute;width:34px;left:92px;top:4px}
 }

@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Inter:wght@400;500;600&family=Montserrat:wght@200..800&family=Source+Serif+4:opsz,wght@8..60,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=df13bbfb">
+<link rel="stylesheet" href="css/style.css?v=tv1">
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -29,12 +29,42 @@
 
 <main id="inhalt" tabindex="-1">
 <section class="hero">
-  <div>
-    <span class="mono" aria-hidden="true">AF<span class="dot"></span></span>
-    <h1>Alexandre Filipowitz</h1>
-    <p class="role">Digital Design Student</p>
-    <a class="pill hero-cta" href="#kontakt">Kontakt aufnehmen <span aria-hidden="true">→</span></a>
+  <div class="tv" data-on="true" data-ch="1">
+    <span class="tv-screw tl" aria-hidden="true"></span><span class="tv-screw tr" aria-hidden="true"></span>
+    <span class="tv-screw bl" aria-hidden="true"></span><span class="tv-screw br" aria-hidden="true"></span>
+    <div class="tv-bezel">
+      <div class="tv-screen" aria-live="polite">
+        <div class="ch ch1">
+          <img class="ch-photo" src="images/alex2.webp" alt="" width="880" height="1100">
+          <div class="ch-title">
+            <h1>Alexandre Filipowitz</h1>
+            <p class="role">Digital Design Student</p>
+          </div>
+        </div>
+        <div class="ch ch2" aria-hidden="true">
+          <span class="mono">AF<span class="dot"></span></span>
+        </div>
+        <div class="ch ch3" aria-hidden="true">
+          <div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <a class="ch-link" href="projekte.html" tabindex="-1">Projekte ansehen →</a>
+        </div>
+        <span class="tv-osd" aria-hidden="true">CH 01</span>
+        <span class="tv-noise" aria-hidden="true"></span>
+        <span class="tv-fx" aria-hidden="true"></span>
+      </div>
+    </div>
+    <div class="tv-panel">
+      <span class="tv-brand" aria-hidden="true">アレックス</span>
+      <span class="tv-grille" aria-hidden="true"></span>
+      <div class="tv-buttons">
+        <button type="button" class="tv-btn info" data-act="info"><span>Info</span></button>
+        <button type="button" class="tv-btn" data-act="prev" aria-label="Vorheriger Kanal"><span aria-hidden="true">−</span></button>
+        <button type="button" class="tv-btn" data-act="next" aria-label="Nächster Kanal"><span aria-hidden="true">+</span></button>
+        <button type="button" class="tv-btn power" data-act="power" aria-pressed="true"><span>Power</span></button>
+      </div>
+    </div>
   </div>
+  <a class="pill hero-cta" href="#kontakt">Kontakt aufnehmen <span aria-hidden="true">→</span></a>
   <a class="scroll-down" href="#projekte-start" aria-label="Nach unten scrollen">↓</a>
 </section>
 
@@ -98,5 +128,6 @@
   </div>
 </footer>
 
+<script src="js/tv.js" defer></script>
 </body>
 </html>

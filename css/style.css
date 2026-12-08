@@ -67,26 +67,27 @@ main:focus{outline:none}
   body{padding-left:27vw;padding-right:40px}
   .wrap,.hero{width:100%;max-width:1500px;margin-left:0;margin-right:auto}
   .topbar{position:fixed;left:0;top:0;bottom:0;width:27vw;background:transparent;border:0}
-  .topbar .wrap{width:auto;margin:0;padding:28px 0 28px 64px;display:flex;flex-direction:column;align-items:flex-start;gap:36px;min-height:0;height:100%}
+  .topbar .wrap{width:auto;margin:0;padding:24px 0 28px 64px;display:flex;flex-direction:column;align-items:flex-start;gap:36px;min-height:0;height:100%}
   .topbar nav{width:100%}
-  .nav{flex-direction:column;gap:4px}
+  .nav{flex-direction:column;gap:2px}
+  .topbar .logo{display:none}
   .nav-home{display:block}
-  .nav a,.nav-cta{position:relative;font-size:15px;color:var(--muted);padding:6px 0;border:0}
+  .nav a,.nav-cta{position:relative;font-size:15px;color:var(--muted);padding:4px 0;border:0}
   .nav a:hover,.nav-cta:hover{color:var(--text)}
   .nav a[aria-current="page"],.nav a[aria-current="true"]{color:var(--text)}
-  .nav a[aria-current="page"]::before,.nav a[aria-current="true"]::before{content:"";position:absolute;left:-18px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--accent)}
-  .nav-cta{justify-self:auto;margin-top:-32px}
+  .nav a[aria-current="page"]::before,.nav a[aria-current="true"]::before{content:"";position:absolute;left:-15px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--accent)}
+  .nav-cta{justify-self:auto;margin-top:-34px}
   .nav-cta.is-current{color:var(--text)}
-  .nav-cta.is-current::before{content:"";position:absolute;left:-18px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--accent)}
+  .nav-cta.is-current::before{content:"";position:absolute;left:-15px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--accent)}
   html{scroll-padding-top:24px}
   #projects,#skills,#about,#contact{scroll-margin-top:0}
 }
 /* ---------- Startseite: Hero ---------- */
-.hero{width:min(1180px,100% - 48px);margin-inline:auto;padding:clamp(72px,14vh,150px) 0 clamp(56px,10vh,110px)}
+.hero{width:min(1180px,100% - 48px);margin-inline:auto;padding:clamp(96px,18.3vh,170px) 0 0}
 
 
 .hero-text{text-align:left}
-.hero-text h1{font-family:var(--body);font-weight:400;font-size:clamp(30px,3.3vw,48px);line-height:1.2;letter-spacing:-.02em;margin:0;color:#e8e8e8;max-width:none}
+.hero-text h1{font-family:var(--body);font-weight:400;font-size:clamp(30px,3.42vw,52px);line-height:1.1;letter-spacing:-.02em;margin:0;color:#e8e8e8;max-width:none}
 @media (max-width:700px){.br-wide{display:none}}
 .hero-text h1 em{display:block;margin-top:.12em;font-family:"Caveat","Comic Sans MS",cursive;font-style:normal;font-weight:600;font-size:1.22em;letter-spacing:0;color:var(--accent)}
 .hero .hero-cta{margin-top:clamp(24px,3vw,36px)}
@@ -165,7 +166,8 @@ main > section.block:first-child{padding-top:var(--space-top)}
 .work:hover h2,.work:hover h3{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}
 
 .all-link{margin-top:clamp(28px,3.5vw,44px);font-size:var(--fs-button);font-weight:500;letter-spacing:.08em;padding:.5em 1.6em}
-.home-work{padding-top:0}
+.home-work{padding-top:var(--hero-gap,114px)}
+section.block.home-work{padding-top:106px}
 #projects,#skills,#about,#contact{scroll-margin-top:73px}
 .about-band{background:var(--band);color:#000;padding:clamp(32px,4vw,56px) 0}
 .about-band p{font-family:var(--body);font-weight:500;font-size:var(--fs-lead);line-height:1.4;letter-spacing:-.005em;margin:0;max-width:44em}
@@ -368,10 +370,10 @@ img.plain{background:transparent}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.rotator > span,.rotator > span.is-leaving{transform:none}}
 
 /* ---------- Projekte ohne Rahmen ---------- */
-.home-work .work-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,4vw,48px) clamp(16px,2vw,24px)}
+.home-work .work-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,4vw,48px) 20px}
 .home-work .work-media{aspect-ratio:3/2}
 .home-work .work-media img{padding:8% 0 0}
-.home-work .work h3{font-family:var(--body);font-weight:400;font-size:var(--fs-body-s);line-height:1.4;margin:12px 0 0;color:var(--text)}
+.home-work .work h3{font-family:var(--body);font-weight:400;font-size:15px;line-height:1.4;margin:8px 0 0;color:var(--text)}
 .home-work .work h3 span{color:var(--muted)}
 .home-work .work:hover h3{text-decoration:none}
 .home-work .work:hover h3 > :first-child{text-decoration:none}

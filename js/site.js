@@ -53,7 +53,8 @@
   var visible = {};
   function update() {
     var current = ids.filter(function (id) { return visible[id]; })[0];
-    // ganz unten: Kontakt
+    // ganz oben: Home, ganz unten: Kontakt
+    if (window.scrollY < 80 && map.home) current = 'home';
     if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) current = 'contact';
     if (!current) return;
     links.forEach(function (a) {

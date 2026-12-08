@@ -39,3 +39,34 @@
     });
   });
 })();
+
+// Startseite: Menüpunkt des sichtbaren Abschnitts hervorheben
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a[href^="#"], .nav-cta[href^="#"]'));
+  if (!links.length || !('IntersectionObserver' in window)) return;
+  var map = {};
+  links.forEach(function (a) {
+    var el = document.getElementById(a.getAttribute('href').slice(1));
+    if (el) map[el.id] = a;
+  });
+  var ids = Object.keys(map);
+  var visible = {};
+  function update() {
+    var current = ids.filter(function (id) { return visible[id]; })[0];
+    // ganz unten: Kontakt
+    if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) current = 'contact';
+    if (!current) return;
+    links.forEach(function (a) {
+      var on = map[current] === a;
+      if (a.classList.contains('nav-cta')) a.classList.toggle('is-current', on);
+      else if (on) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { visible[e.target.id] = e.isIntersecting; });
+    update();
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  ids.forEach(function (id) { io.observe(document.getElementById(id)); });
+  window.addEventListener('scroll', update, { passive: true });
+})();

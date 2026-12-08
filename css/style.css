@@ -80,15 +80,6 @@ main:focus{outline:none}
 .ch-title{position:relative;z-index:1;align-self:end;padding:0 5cqi 7cqi}
 .ch-title h1{font-family:var(--serif);font-weight:700;font-size:7.4cqi;line-height:1;letter-spacing:-.01em;margin:0;color:#fff;text-shadow:.06em .06em 0 var(--logo-shadow),-.02em 0 0 rgba(255,0,90,.55),.02em 0 0 rgba(0,220,255,.55),0 0 .4em rgba(184,176,251,.7)}
 .ch-title .role{font-family:var(--display);font-weight:500;font-size:2.6cqi;letter-spacing:.18em;text-transform:uppercase;margin:.9em 0 0;color:#fff;text-shadow:0 0 .5em rgba(0,0,0,.6)}
-/* Projekt-Kanäle */
-.ch-proj{place-items:stretch}
-.ch-mig{background:radial-gradient(circle at 70% 45%,#f4fbef 0%,#cfe6c4 70%)}
-.ch-sgkb{background:radial-gradient(circle at 70% 45%,#eef4f0 0%,#b9cfc2 70%)}
-.ch-proj img{position:absolute;right:6%;bottom:0;height:86%;width:auto;max-width:46%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 1cqi 2cqi rgba(0,0,0,.25))}
-.ch-info{position:absolute;left:7%;top:50%;transform:translateY(-62%);display:flex;flex-direction:column;align-items:flex-start;gap:1.2cqi;text-align:left;max-width:46%}
-.ch-tag{font-family:var(--display);font-weight:600;font-size:1.9cqi;letter-spacing:.12em;text-transform:uppercase;color:#1f2a22}
-.ch-name{font-family:var(--serif);font-weight:700;font-size:6.4cqi;white-space:nowrap;line-height:1;color:#0d1210}
-.ch-proj .ch-link{left:7%;transform:none;bottom:12%}
 /* Logo-Kanal */
 .ch-logo{background:radial-gradient(circle at 55% 60%,#1a0bff 0%,#5b1ff0 40%,#120634 80%)}
 .ch-logo .mono{font-size:22cqi;filter:drop-shadow(0 0 2cqi rgba(184,176,251,.5))}
@@ -217,6 +208,18 @@ main > section.block:first-child{padding-top:var(--space-top)}
 .work:hover h2,.work:hover h3{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}
 
 .all-link{margin-top:clamp(28px,3.5vw,44px);font-size:var(--fs-button);font-weight:500;letter-spacing:.08em;padding:.5em 1.6em}
+/* ---------- Projekte im Bilderrahmen ---------- */
+.frame{position:relative;padding:clamp(12px,1.6vw,20px);border-radius:3px;
+  background:linear-gradient(135deg,#c89a62 0%,#a8743f 22%,#d4a873 45%,#8f5f30 70%,#b98550 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),inset 2px 2px 0 rgba(255,236,200,.35),inset -2px -2px 0 rgba(60,30,5,.45),0 18px 30px -12px rgba(0,0,0,.8),0 2px 0 #3b2410;
+  transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.frame::before{content:"";position:absolute;inset:clamp(5px,.6vw,8px);border-radius:2px;box-shadow:inset 1px 1px 0 rgba(60,30,5,.5),inset -1px -1px 0 rgba(255,236,200,.4);pointer-events:none}
+.frame-mat{padding:clamp(14px,2vw,26px);background:#f4f1ea;box-shadow:inset 2px 2px 6px rgba(0,0,0,.35)}
+.frame-mat .work-media{box-shadow:0 0 0 1px rgba(0,0,0,.12),inset 1px 1px 3px rgba(0,0,0,.2)}
+.work:hover .frame{transform:translateY(-4px) rotate(-.6deg);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),inset 2px 2px 0 rgba(255,236,200,.35),inset -2px -2px 0 rgba(60,30,5,.45),0 28px 40px -14px rgba(0,0,0,.9),0 2px 0 #3b2410}
+.work:nth-child(2n):hover .frame{transform:translateY(-4px) rotate(.6deg)}
+.work .frame + h3,.work .frame + h2{margin-top:22px}
+@media (prefers-reduced-motion:reduce){.work:hover .frame{transform:none}}
 .home-work{padding-top:var(--space-section)}
 #projekte-start,#ueber-kurz,#kontakt{scroll-margin-top:73px}
 .about-band{background:var(--band);color:#000;padding:clamp(32px,4vw,56px) 0}

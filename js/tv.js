@@ -22,6 +22,7 @@
     tv.dataset.ch = ch;
     channels.forEach(function (el, i) {
       var active = i + 1 === ch;
+      el.classList.toggle('is-on', active);
       el.setAttribute('aria-hidden', active ? 'false' : 'true');
       el.querySelectorAll('a').forEach(function (a) { a.tabIndex = active ? 0 : -1; });
     });
@@ -29,6 +30,7 @@
     tv.classList.remove('switching');
     void screen.offsetWidth;
     tv.classList.add('switching');
+    tv.classList.add('zapped');
     showOsd('CH 0' + ch);
   }
 
@@ -51,5 +53,11 @@
     if (act === 'next') setChannel(ch + 1);
     if (act === 'prev') setChannel(ch - 1);
     if (act === 'info') showOsd('AF-TV · CH 0' + ch + ' · ' + new Date().toLocaleTimeString('de-CH', { hour: '2-digit', minute: '2-digit' }));
+  });
+  // Pfeiltasten wechseln den Kanal, wenn ein Knopf am Fernseher fokussiert ist
+  tv.addEventListener('keydown', function (e) {
+    if (tv.dataset.on !== 'true' || !e.target.closest('.tv-buttons')) return;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { e.preventDefault(); setChannel(ch + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { e.preventDefault(); setChannel(ch - 1); }
   });
 })();

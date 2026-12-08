@@ -7,8 +7,8 @@
 <title>Alexandre Filipowitz – Digital Design Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Inter:wght@400;500;600&family=Montserrat:wght@200..800&family=Source+Serif+4:opsz,wght@8..60,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=tv1">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat:wght@600&family=Inter:wght@400;500;600&family=Montserrat:wght@200..800&family=Source+Serif+4:opsz,wght@8..60,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=tv2">
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -34,21 +34,32 @@
     <span class="tv-screw bl" aria-hidden="true"></span><span class="tv-screw br" aria-hidden="true"></span>
     <div class="tv-bezel">
       <div class="tv-screen" aria-live="polite">
-        <div class="ch ch1">
+        <div class="ch ch1 is-on">
           <img class="ch-photo" src="images/alex2.webp" alt="" width="880" height="1100">
           <div class="ch-title">
             <h1>Alexandre Filipowitz</h1>
             <p class="role">Digital Design Student</p>
           </div>
         </div>
-        <div class="ch ch2" aria-hidden="true">
+        <div class="ch ch-proj ch-mig" aria-hidden="true">
+          <img src="images/mig_home.webp" alt="" width="396" height="720">
+          <div class="ch-info"><span class="ch-tag">Migros · Hochschulprojekt</span><span class="ch-name">Eco Island</span></div>
+          <a class="ch-link" href="eco-island.html" tabindex="-1">Case Study ansehen →</a>
+        </div>
+        <div class="ch ch-proj ch-sgkb" aria-hidden="true">
+          <img src="images/sgkb_cover.webp" alt="" width="725" height="818">
+          <div class="ch-info"><span class="ch-tag">SGKB · Hochschulprojekt 2026</span><span class="ch-name">Abo-Manager</span></div>
+          <a class="ch-link" href="abo-manager.html" tabindex="-1">Case Study ansehen →</a>
+        </div>
+        <div class="ch ch-logo" aria-hidden="true">
           <span class="mono">AF<span class="dot"></span></span>
         </div>
-        <div class="ch ch3" aria-hidden="true">
+        <div class="ch ch-bars" aria-hidden="true">
           <div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <a class="ch-link" href="projekte.html" tabindex="-1">Projekte ansehen →</a>
+          <a class="ch-link" href="projekte.html" tabindex="-1">Alle Projekte →</a>
         </div>
         <span class="tv-osd" aria-hidden="true">CH 01</span>
+        <span class="tv-hint" aria-hidden="true">+ drücken für Projekte</span>
         <span class="tv-noise" aria-hidden="true"></span>
         <span class="tv-fx" aria-hidden="true"></span>
       </div>
@@ -64,6 +75,7 @@
       </div>
     </div>
   </div>
+  <p class="hero-line">Ich gestalte digitale Produkte, <em>die man gern benutzt.</em></p>
   <a class="pill hero-cta" href="#kontakt">Kontakt aufnehmen <span aria-hidden="true">→</span></a>
   <a class="scroll-down" href="#projekte-start" aria-label="Nach unten scrollen">↓</a>
 </section>
@@ -75,12 +87,14 @@
     <div class="work-grid">
       <a class="work" href="eco-island.html">
         <div class="work-media mig"><img src="images/mig_home.webp" alt="Eco-Island-Screen der Migros-App mit wachsender Insel" width="396" height="720"></div>
-        <h3>Eco Island — Migros</h3>
+        <h3>Gamification für nachhaltiges Einkaufen</h3>
+        <span class="work-tag">Eco Island · Migros · Hochschulprojekt</span>
         <p>Gamification-Feature für die Migros-App, das nachhaltige Einkäufe sichtbar macht und belohnt.</p>
       </a>
       <a class="work" href="abo-manager.html">
         <div class="work-media sgkb"><img src="images/sgkb_cover.webp" alt="Abo-Übersicht und Abo-Detail im Abo-Manager" width="725" height="818"></div>
-        <h3>Abo-Manager — St.Galler Kantonalbank</h3>
+        <h3>KI-Assistent, der Abos im Banking verwaltet</h3>
+        <span class="work-tag">Abo-Manager · St.Galler Kantonalbank · Hochschulprojekt 2026</span>
         <p>KI-gestütztes Banking-Feature: vom Überblick über alle Abos bis zur sicheren Kündigung.</p>
       </a>
     </div>
@@ -119,7 +133,7 @@
     <div class="foot-grid">
       <a class="foot-logo" href="index.html" aria-label="Alexandre Filipowitz, zur Startseite"><span class="mono" aria-hidden="true">AF<span class="dot"></span></span></a>
       <dl class="foot-contact">
-        <dt>Mail</dt><dd><a href="mailto:alexandre.filipowitz@gmail.com">alexandre.filipowitz@gmail.com</a></dd>
+        <dt>Mail</dt><dd><a href="mailto:alexandre.filipowitz@gmail.com">alexandre.filipowitz@gmail.com</a> <button type="button" class="copy-mail" data-mail="alexandre.filipowitz@gmail.com" hidden>Kopieren</button></dd>
         <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/DEIN-PROFIL" target="_blank" rel="noopener">Profil ansehen</a></dd>
       </dl>
       <p class="foot-note">Schreib mir für ein Praktikum, ein Projekt oder einfach für einen Kaffee.</p>
@@ -129,5 +143,6 @@
 </footer>
 
 <script src="js/tv.js" defer></script>
+<script src="js/site.js" defer></script>
 </body>
 </html>

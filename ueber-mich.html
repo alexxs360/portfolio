@@ -1,55 +1,55 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Über mich – Alexandre Filipowitz</title>
+<title>About – Alexandre Filipowitz</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Inter:wght@400;500;600&family=Montserrat:wght@200..800&family=Source+Serif+4:opsz,wght@8..60,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=tv3">
 </head>
 <body>
-<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<a class="skip" href="#inhalt">Skip to content</a>
 
 <header class="topbar">
   <div class="wrap">
-    <a class="logo" href="index.html" aria-label="Alexandre Filipowitz, zur Startseite"><span class="mono" aria-hidden="true">AF<span class="dot"></span></span></a>
-    <nav aria-label="Hauptnavigation">
+    <a class="logo" href="index.html" aria-label="Alexandre Filipowitz, home page"><span class="mono" aria-hidden="true">AF<span class="dot"></span></span></a>
+    <nav aria-label="Main navigation">
       <ul class="nav">
-        <li class="nav-home"><a href="index.html">Start</a></li>
-        <li><a href="projekte.html">Projekte</a></li>
+        <li class="nav-home"><a href="index.html">Home</a></li>
+        <li><a href="projekte.html">Projects</a></li>
         <li><a href="skills.html">Skills</a></li>
-        <li><a href="ueber-mich.html" aria-current="page">Über mich</a></li>
+        <li><a href="ueber-mich.html" aria-current="page">About</a></li>
       </ul>
     </nav>
-    <a class="nav-cta" href="#kontakt"><span class="long">Kontakt aufnehmen</span><span class="short" aria-hidden="true">Kontakt</span></a>
+    <a class="nav-cta" href="#kontakt"><span class="long">Get in touch</span><span class="short" aria-hidden="true">Contact</span></a>
   </div>
 </header>
 
 <main id="inhalt" tabindex="-1">
 <section class="block page-head">
-  <div class="wrap"><h1 class="page-title">Über mich</h1></div>
+  <div class="wrap"><h1 class="page-title">About me</h1></div>
 </section>
 <section class="intro-block">
   <div class="wrap intro-grid">
-    <div class="portrait"><img src="images/alex1.webp" alt="Alexandre Filipowitz im Sommer, in weissem Hemd und Sonnenbrille" width="880" height="1100"></div>
+    <div class="portrait"><img src="images/alex1.webp" alt="Alexandre Filipowitz in summer, wearing a white shirt and sunglasses" width="880" height="1100"></div>
     <div>
-      <p class="kicker">Ich bin Alex</p>
+      <p class="kicker">I’m Alex</p>
       <h2 class="statement">
-        <span class="sr-only">Kreativer Kopf, Musikfan, Snowboarder, UI/UX Designer, Coder</span>
-        <span class="rotator" role="button" tabindex="0" aria-pressed="false" aria-label="Wechselnde Begriffe anhalten" title="Klicken zum Anhalten">
-          <span class="is-active" aria-hidden="true">Kreativer Kopf</span>
-          <span aria-hidden="true">Musikfan</span>
+        <span class="sr-only">Creative mind, music fan, snowboarder, UI/UX designer, coder</span>
+        <span class="rotator" role="button" tabindex="0" aria-pressed="false" aria-label="Pause changing words" title="Click to pause">
+          <span class="is-active" aria-hidden="true">Creative mind</span>
+          <span aria-hidden="true">Music fan</span>
           <span aria-hidden="true">Snowboarder</span>
           <span aria-hidden="true">UI/UX Designer</span>
           <span aria-hidden="true">Coder</span>
         </span>
       </h2>
-      <p class="lede">Offen, neugierig und gern im Team, bringe ich nicht nur Ideen in ein Projekt ein, sondern auch die Ausdauer, sie umzusetzen. Mich fasziniert, wie Menschen mit Interfaces umgehen und wie diese technisch umgesetzt werden. In verschiedenen Projekten konnte ich schon den ganzen Weg gehen. Vom offenen Problem über Interviews und Usability-Tests bis zum funktionierenden Prototyp.</p>
-      <p class="lede">Gutes Design braucht für mich zwei Dinge: Empathie, um zu verstehen, was Menschen wirklich brauchen, und Struktur, um daraus etwas zu bauen, das funktioniert. Beides bringe ich mit. Die Ausbildung hat mir den Blick für Ziele, Abläufe und Zahlen gegeben, das Studium den Blick für Menschen und Technik.</p>
-      <p class="lede">Am liebsten arbeite ich an Projekten, die etwas Neues wagen. Mich motiviert, wenn aus einer Idee im Team etwas Echtes entsteht.</p>
+      <p class="lede">Open, curious and happiest in a team, I bring not only ideas to a project but also the stamina to see them through. I’m fascinated by how people interact with interfaces and how those interfaces are built. In several projects I’ve already gone the whole way: from an open problem through interviews and usability tests to a working prototype.</p>
+      <p class="lede">To me, good design needs two things: empathy, to understand what people really need, and structure, to turn that into something that works. I bring both. My vocational training gave me an eye for goals, processes and numbers; my studies gave me an eye for people and technology.</p>
+      <p class="lede">I like projects that try something new best. What motivates me is when a team turns an idea into something real.</p>
     </div>
   </div>
 </section>
@@ -70,10 +70,10 @@
     if(run && !timer) timer=setInterval(step,2500);
     if(!run && timer){ clearInterval(timer); timer=null; }
     box.setAttribute("aria-pressed", userPaused ? "true" : "false");
-    box.setAttribute("aria-label", userPaused ? "Wechselnde Begriffe abspielen" : "Wechselnde Begriffe anhalten");
-    box.setAttribute("title", userPaused ? "Klicken zum Abspielen" : "Klicken zum Anhalten");
+    box.setAttribute("aria-label", userPaused ? "Play changing words" : "Pause changing words");
+    box.setAttribute("title", userPaused ? "Click to play" : "Click to pause");
   }
-  // Pausieren (WCAG 2.2.2): Klick/Tipp aufs Wort oder Enter/Leertaste
+  // Pause (WCAG 2.2.2): click/tap the word or press Enter/Space
   box.addEventListener("click", function(){ userPaused=!userPaused; sync(); });
   box.addEventListener("keydown", function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); userPaused=!userPaused; sync(); } });
   box.addEventListener("mouseenter", function(){ hover=true; sync(); });
@@ -86,14 +86,14 @@
 <footer class="site-foot" id="kontakt">
   <span class="foot-bg" aria-hidden="true">AF<span class="dot"></span></span>
   <div class="wrap">
-    <p class="foot-head">Lass uns zusammenarbeiten!</p>
+    <p class="foot-head">Let’s work together!</p>
     <div class="foot-grid">
-      <a class="foot-logo" href="index.html" aria-label="Alexandre Filipowitz, zur Startseite"><span class="mono" aria-hidden="true">AF<span class="dot"></span></span></a>
+      <a class="foot-logo" href="index.html" aria-label="Alexandre Filipowitz, home page"><span class="mono" aria-hidden="true">AF<span class="dot"></span></span></a>
       <dl class="foot-contact">
-        <dt>Mail</dt><dd><a href="mailto:alexandre.filipowitz@gmail.com">alexandre.filipowitz@gmail.com</a> <button type="button" class="copy-mail" data-mail="alexandre.filipowitz@gmail.com" hidden>Kopieren</button></dd>
-        <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/DEIN-PROFIL" target="_blank" rel="noopener">Profil ansehen</a></dd>
+        <dt>Mail</dt><dd><a href="mailto:alexandre.filipowitz@gmail.com">alexandre.filipowitz@gmail.com</a> <button type="button" class="copy-mail" data-mail="alexandre.filipowitz@gmail.com" hidden>Copy</button></dd>
+        <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/DEIN-PROFIL" target="_blank" rel="noopener">View profile</a></dd>
       </dl>
-      <p class="foot-note">Schreib mir für ein Praktikum, ein Projekt oder einfach für einen Kaffee.</p>
+      <p class="foot-note">Write to me about an internship, a project or just a coffee.</p>
     </div>
     <div class="foot-bottom"><span>© Alexandre Filipowitz</span><span>Digital Design Student, OST</span></div>
   </div>

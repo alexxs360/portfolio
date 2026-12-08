@@ -52,7 +52,7 @@
     if (!on) return;
     if (act === 'next') setChannel(ch + 1);
     if (act === 'prev') setChannel(ch - 1);
-    if (act === 'info') showOsd('AF-TV · CH 0' + ch + ' · ' + new Date().toLocaleTimeString('de-CH', { hour: '2-digit', minute: '2-digit' }));
+    if (act === 'info') showOsd('AF-TV · CH 0' + ch + ' · ' + new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }));
   });
   // Pfeiltasten wechseln den Kanal, wenn ein Knopf am Fernseher fokussiert ist
   tv.addEventListener('keydown', function (e) {

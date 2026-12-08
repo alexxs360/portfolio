@@ -7,7 +7,7 @@
     var timer;
     btn.addEventListener('click', function () {
       navigator.clipboard.writeText(btn.dataset.mail).then(function () {
-        btn.textContent = 'Kopiert ✓';
+        btn.textContent = 'Copied ✓';
         btn.classList.add('done');
         clearTimeout(timer);
         timer = setTimeout(function () { btn.textContent = label; btn.classList.remove('done'); }, 2000);

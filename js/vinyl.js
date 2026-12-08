@@ -89,7 +89,49 @@
   }
 
   render();
-  if (reduce) return;
+
+  // ---- Musik: Klick (oder Enter/Leertaste) öffnet den Spotify-Player ----
+  var col = wrap.closest('.vinyl-col');
+  var player = col && col.querySelector('.vinyl-player');
+  var frame = player && player.querySelector('.vinyl-player-frame');
+  var hintText = col && col.querySelector('.vinyl-hint-text');
+  var url = col ? (col.getAttribute('data-spotify') || '').trim() : '';
+  function embedSrc(u) {
+    var m = u.match(/open\.spotify\.com\/(?:intl-[a-z]+\/)?(track|album|playlist|episode|show)\/([A-Za-z0-9]+)/);
+    return m ? 'https://open.spotify.com/embed/' + m[1] + '/' + m[2] + '?utm_source=generator&theme=0' : '';
+  }
+  function setOpen(open) {
+    if (!player) return;
+    if (open && !frame.firstChild) {
+      var src = embedSrc(url);
+      if (!src) return;
+      var f = document.createElement('iframe');
+      f.src = src; f.title = 'Spotify player'; f.loading = 'lazy';
+      f.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
+      frame.appendChild(f);
+    }
+    player.hidden = !open;
+    col.classList.toggle('is-open', open);
+    wrap.setAttribute('aria-expanded', open ? 'true' : 'false');
+    wrap.setAttribute('aria-label', open ? 'Hide music player' : 'Play music');
+    if (hintText) hintText.textContent = open ? 'Press play in the player' : 'Click the record to play music';
+  }
+  if (url && player) {
+    wrap.addEventListener('vinyl:tap', function () { setOpen(player.hidden); });
+    wrap.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setOpen(player.hidden); }
+    });
+    player.querySelector('.vinyl-player-close').addEventListener('click', function () { setOpen(false); wrap.focus(); });
+  } else {
+    wrap.removeAttribute('role'); wrap.removeAttribute('tabindex'); wrap.removeAttribute('aria-label');
+    wrap.removeAttribute('aria-controls'); wrap.removeAttribute('aria-expanded');
+    wrap.setAttribute('aria-hidden', 'true'); wrap.style.cursor = 'grab';
+  }
+
+  if (reduce) {
+    if (url && player) wrap.addEventListener('click', function () { setOpen(player.hidden); });
+    return;
+  }
 
   // ---- Ziehen mit Schwung ----
   var dragging = false, lastX = 0, lastY = 0, lastT = 0, vx = 0, vy = 0, idle = 0, running = false;
@@ -120,7 +162,7 @@
   // Eigenbewegung: langsames, ruhiges Schwenken um die Ausgangslage
   function idlePose(t) {
     var s = t / 1000;
-    var yaw = Math.sin(s * 0.42) * 24 * D + Math.sin(s * 0.17) * 10 * D;
+    var yaw = s * 18 * D + Math.sin(s * 0.42) * 12 * D; // eine ganze Drehung in 20 s
     var pitch = Math.sin(s * 0.33 + 1.3) * 14 * D;
     var roll = Math.sin(s * 0.21 + 0.6) * 5 * D;
     return qMul(qMul(qMul(qAxis(0, 1, 0, yaw), qAxis(1, 0, 0, pitch)), qAxis(0, 0, 1, roll)), q0);
@@ -138,7 +180,9 @@
   q = idlePose(performance.now());
   start();
 
+  var downX = 0, downY = 0, downT = 0;
   wrap.addEventListener('pointerdown', function (e) {
+    downX = e.clientX; downY = e.clientY; downT = performance.now();
     dragging = true; vx = vy = 0;
     lastX = e.clientX; lastY = e.clientY; lastT = performance.now();
     wrap.classList.add('is-dragging');
@@ -159,6 +203,11 @@
     wrap.classList.remove('is-dragging');
     if (performance.now() - lastT > 80) { vx = vy = 0; }
   }
-  wrap.addEventListener('pointerup', end);
+  wrap.addEventListener('pointerup', function (e) {
+    var moved = Math.hypot(e.clientX - downX, e.clientY - downY);
+    var quick = performance.now() - downT < 400;
+    end();
+    if (moved < 6 && quick) wrap.dispatchEvent(new CustomEvent('vinyl:tap'));
+  });
   wrap.addEventListener('pointercancel', end);
 })();

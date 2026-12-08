@@ -11,9 +11,10 @@
   --fs-small:15px;
   --fs-label:14px;
   --fs-button:clamp(15px,1.25vw,18px);
-  --bg:#000;
-  --surface:#101010;
-  --line:#262626;
+  --bg:#161616;
+  --marker:"Permanent Marker","Caveat","Comic Sans MS",cursive;
+  --surface:#1e1e1e;
+  --line:#2c2c2c;
   --text:#fff;
   --muted:#9b9b9b;
   --accent:#b8b0fb;
@@ -47,7 +48,7 @@ main:focus{outline:none}
 
 /* ---------- Kopfzeile ---------- */
 @view-transition{navigation:auto}
-.topbar{position:sticky;top:0;z-index:20;background:#000;border-bottom:1px solid #141414;view-transition-name:topbar}
+.topbar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid #222;view-transition-name:topbar}
 .topbar .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;min-height:72px}
 .topbar .logo{justify-self:start}
 .nav-cta{justify-self:end;display:block;line-height:1.6;color:var(--muted);text-decoration:none;font-size:var(--fs-small);padding:4px 0;border-bottom:1px solid transparent}
@@ -303,7 +304,7 @@ section.block.feedback{padding-top:0}
 .contact .links{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap}
 
 /* ---------- Fussleiste ---------- */
-.site-foot{--marker:"Permanent Marker","Caveat","Comic Sans MS",cursive;background:#141414;color:#fff;margin-top:var(--space-section);padding:clamp(72px,9vw,130px) 0 20px;position:relative;overflow:hidden;isolation:isolate}
+.site-foot{background:var(--bg);color:#fff;margin-top:var(--space-section);padding:clamp(72px,9vw,130px) 0 20px;position:relative;overflow:hidden;isolation:isolate}
 .site-foot :focus-visible{outline-color:var(--accent)}
 .foot-main{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center}
 .foot-head{font-family:var(--marker);font-size:clamp(30px,3.6vw,52px);line-height:1.05;margin:0 0 .35em;transform:rotate(-2deg)}
@@ -314,7 +315,7 @@ section.block.feedback{padding-top:0}
 .foot-link{position:relative;display:inline-block;margin-top:clamp(40px,5vw,64px);font-family:var(--marker);font-size:clamp(24px,2.6vw,36px);color:#fff;text-decoration:none;padding:0 .2em .3em}
 .foot-link .dd-scribble{position:absolute;left:-14%;bottom:-.45em;width:128%;z-index:-1;transition:transform .3s}
 .foot-link:hover .dd-scribble{transform:scaleX(1.08) rotate(-1deg)}
-.foot-bottom{position:relative;z-index:1;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:clamp(56px,7vw,96px);padding-top:14px;border-top:1px solid #2a2a2a;font-size:var(--fs-label);color:var(--muted)}
+.foot-bottom{position:relative;z-index:1;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:clamp(56px,7vw,96px);padding-top:14px;border-top:0;font-size:var(--fs-label);color:var(--muted)}
 /* Graffiti-Deko */
 .foot-art{position:absolute;inset:0;z-index:0;pointer-events:none}
 .foot-art .dd,.dd-can{position:absolute;display:block;user-select:none}
@@ -444,3 +445,17 @@ img.plain{background:transparent}
 .home-work .work:hover h3{text-decoration:none}
 .home-work .work:hover h3 > :first-child{text-decoration:none}
 @media (max-width:560px){.home-work .work-grid{grid-template-columns:1fr}}
+
+/* ---------- Handschrift-Überschriften & Feinschliff ---------- */
+.block-title,.home-work .block-title,.intro-block + .block-title{font-family:var(--marker);font-weight:400;text-transform:uppercase;letter-spacing:.03em;font-size:clamp(34px,3.8vw,56px);line-height:1;margin:0 0 clamp(28px,3.4vw,44px)}
+.page-head .block-title{margin-bottom:clamp(28px,3.4vw,44px)}
+.hero-text h1 em{font-family:var(--marker);font-weight:400;text-transform:uppercase;letter-spacing:.03em;font-size:1em;margin-top:.25em}
+.skills-intro .block-title{margin-bottom:clamp(20px,2.4vw,32px)}
+.side-art{display:none}
+@media (min-width:1200px){
+  .side-art{display:block;position:fixed;left:44px;bottom:48px;width:130px;height:150px;pointer-events:none}
+  .side-art img:first-child{position:absolute;width:50px;left:24px;top:30px;transform:rotate(-38deg);filter:drop-shadow(0 10px 14px rgba(0,0,0,.6))}
+  .side-art img:last-child{position:absolute;width:34px;left:92px;top:4px}
+}
+@media (min-width:1200px) and (max-height:620px){.side-art{display:none}}
+.skill-group h3{font-family:var(--body);font-weight:600;font-size:clamp(22px,2vw,28px);letter-spacing:-.01em}

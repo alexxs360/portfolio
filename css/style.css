@@ -358,3 +358,34 @@ img.plain{background:transparent}
 .skills-intro .block-title{margin-bottom:clamp(20px,2.4vw,32px)}
 .skill-group h3{font-family:var(--body);font-weight:600;font-size:clamp(22px,2vw,28px);letter-spacing:-.01em}
 .fb-todo{display:none}
+
+/* ---------- Startseite: Schallplatte ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(24px,4vw,64px)}
+.vinyl{--size:clamp(240px,25vw,420px);width:var(--size);aspect-ratio:1;perspective:1400px;margin:calc(var(--size) * -.3) clamp(0px,2vw,40px) calc(var(--size) * -.22) 0}
+.hero-text h1{max-width:17ch}
+.vinyl-tilt{position:relative;width:100%;height:100%;transform-style:preserve-3d;transform:rotateX(calc(22deg + var(--ry,0deg))) rotateY(calc(-16deg + var(--rx,0deg))) rotateZ(-6deg);transition:transform .6s cubic-bezier(.2,.7,.2,1);animation:vinyl-float 7s ease-in-out infinite}
+.vinyl-disc{position:absolute;inset:0;border-radius:50%;
+  background:
+    radial-gradient(circle,transparent 0 33%,rgba(255,255,255,.06) 33.4%,transparent 34.2%),
+    repeating-radial-gradient(circle,#101012 0 1.2px,#1b1b1e 1.6px 2.6px),
+    #141416;
+  box-shadow:inset 0 0 0 2px #2a2a2e,inset 0 0 0 9px #0d0d0f,inset 0 0 0 10px #232327;
+  animation:vinyl-spin 1.8s linear infinite}
+.vinyl-label{position:absolute;left:50%;top:50%;width:34%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle,#161616 0 5%,transparent 5.5%),radial-gradient(circle at 50% 50%,#c8c1ff 0,#b8b0fb 55%,#9d93f0 100%);
+  box-shadow:0 0 0 2px rgba(0,0,0,.25)}
+.vinyl-label .mono{font-size:calc(var(--size) * .085);color:#161616;text-shadow:.07em .06em 0 rgba(74,20,242,.55);transform:translateY(-.5em)}
+.vinyl-label .mono .dot{background:#161616}
+.vinyl-sheen{position:absolute;inset:0;border-radius:50%;pointer-events:none;mix-blend-mode:screen;
+  background:conic-gradient(from 20deg,transparent 0 6%,rgba(255,255,255,.16) 11%,transparent 18% 50%,rgba(255,255,255,.12) 57%,transparent 64%);
+  -webkit-mask:radial-gradient(circle,transparent 0 17%,#000 17.5% 98%,transparent 99%);mask:radial-gradient(circle,transparent 0 17%,#000 17.5% 98%,transparent 99%)}
+.vinyl-shadow{position:absolute;inset:6%;border-radius:50%;background:rgba(0,0,0,.65);filter:blur(28px);transform:translateZ(-40px) translate(4%,10%)}
+.vinyl-arm{position:absolute;right:-16%;top:-8%;width:34%;transform:translateZ(18px);filter:drop-shadow(-6px 14px 10px rgba(0,0,0,.55));pointer-events:none}
+@keyframes vinyl-spin{to{transform:rotate(360deg)}}
+@keyframes vinyl-float{0%,100%{translate:0 0}50%{translate:0 -8px}}
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr}
+  .vinyl{--size:min(300px,70vw);justify-self:center;margin:24px 0 0}
+  .hero-text h1{max-width:none}
+}
+@media (prefers-reduced-motion:reduce){.vinyl-disc,.vinyl-tilt{animation:none}}

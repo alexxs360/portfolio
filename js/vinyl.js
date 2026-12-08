@@ -76,7 +76,7 @@
     st.setProperty('--shade', (0.55 * (1 - Math.max(0, nl))).toFixed(3));
     st.setProperty('--shade-b', (0.55 * (1 - Math.max(0, -nl))).toFixed(3));
     st.setProperty('--gxb', (50 - hx * 40).toFixed(1) + '%');
-    st.setProperty('--glow', (0.18 * Math.pow(spec, 6)).toFixed(3));
+    st.setProperty('--glow', (0.35 * Math.pow(spec, 6)).toFixed(3));
     st.setProperty('--gx', (50 + hx * 40).toFixed(1) + '%');
     st.setProperty('--gy', (50 + hy * 40).toFixed(1) + '%');
 

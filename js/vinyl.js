@@ -107,19 +107,36 @@
         rotateBy(vx, vy);
         vx *= 0.94; vy *= 0.94;
         idle = t;
-      } else if (t - idle > 1400) {
-        q = qSlerp(q, q0, 0.045); // sanft zurück in die Ausgangslage
+      } else if (t - idle > 1200) {
+        q = qSlerp(q, idlePose(t), 0.03); // sanft zurück in die Eigenbewegung
       }
     }
     render();
-    var d = Math.abs(q[0] * q0[0] + q[1] * q0[1] + q[2] * q0[2] + q[3] * q0[3]);
-    if (dragging || Math.abs(vx) + Math.abs(vy) > 0.02 || d < 0.99999) {
-      requestAnimationFrame(loop);
-    } else {
-      q = q0.slice(); render(); running = false;
-    }
+    if (visible || dragging) requestAnimationFrame(loop);
+    else running = false;
   }
   function start() { if (!running) { running = true; requestAnimationFrame(loop); } }
+
+  // Eigenbewegung: langsames, ruhiges Schwenken um die Ausgangslage
+  function idlePose(t) {
+    var s = t / 1000;
+    var yaw = Math.sin(s * 0.42) * 24 * D + Math.sin(s * 0.17) * 10 * D;
+    var pitch = Math.sin(s * 0.33 + 1.3) * 14 * D;
+    var roll = Math.sin(s * 0.21 + 0.6) * 5 * D;
+    return qMul(qMul(qMul(qAxis(0, 1, 0, yaw), qAxis(1, 0, 0, pitch)), qAxis(0, 0, 1, roll)), q0);
+  }
+
+  // nur animieren, solange die Platte sichtbar ist
+  var visible = true;
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (e) {
+      visible = e[0].isIntersecting;
+      if (visible) start();
+    }).observe(wrap);
+  }
+  idle = -1e9;
+  q = idlePose(performance.now());
+  start();
 
   wrap.addEventListener('pointerdown', function (e) {
     dragging = true; vx = vy = 0;

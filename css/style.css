@@ -396,7 +396,6 @@ img.plain{background:transparent}
     conic-gradient(from var(--sa,30deg),rgba(255,255,255,.95) 0,rgba(255,255,255,.35) 2.2%,transparent 4.4%,transparent 45.6%,rgba(255,255,255,.35) 47.8%,rgba(255,255,255,.95) 50%,rgba(255,255,255,.35) 52.2%,transparent 54.4%,transparent 95.6%,rgba(255,255,255,.35) 97.8%,rgba(255,255,255,.95) 100%);
   -webkit-mask:radial-gradient(circle closest-side,transparent 0 34.5%,#000 35.5% 98%,transparent 99%);mask:radial-gradient(circle closest-side,transparent 0 34.5%,#000 35.5% 98%,transparent 99%)}
 .vinyl-shadow{position:absolute;inset:4%;border-radius:50%;background:rgba(0,0,0,.8);filter:blur(26px);transform:translate(6%,14%)}
-.vinyl-arm{position:absolute;right:-16%;top:-8%;width:34%;transform:translateZ(18px);backface-visibility:hidden;-webkit-backface-visibility:hidden;filter:drop-shadow(-6px 14px 10px rgba(0,0,0,.55));pointer-events:none}
 @keyframes vinyl-spin{to{transform:rotate(360deg)}}
 @keyframes vinyl-float{0%,100%{translate:0 0}50%{translate:0 -8px}}
 @media (max-width:860px){

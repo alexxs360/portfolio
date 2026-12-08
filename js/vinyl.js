@@ -1,16 +1,147 @@
-// Schallplatte: neigt sich leicht in Richtung Maus
+// Schallplatte: frei drehbar (Maus/Finger) mit Schwung und berechnetem Licht.
+// Eine feste Lichtquelle oben links bestimmt Glanzstreifen, Helligkeit und Schatten.
 (function () {
-  var tilt = document.querySelector('.vinyl-tilt');
-  if (!tilt || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  if (!window.matchMedia('(hover: hover)').matches) return;
-  var frame;
-  window.addEventListener('mousemove', function (e) {
-    cancelAnimationFrame(frame);
-    frame = requestAnimationFrame(function () {
-      var x = e.clientX / window.innerWidth - 0.5;
-      var y = e.clientY / window.innerHeight - 0.5;
-      tilt.style.setProperty('--rx', (x * 14).toFixed(2) + 'deg');
-      tilt.style.setProperty('--ry', (-y * 10).toFixed(2) + 'deg');
-    });
-  }, { passive: true });
+  var wrap = document.querySelector('.vinyl');
+  var tilt = wrap && wrap.querySelector('.vinyl-tilt');
+  if (!tilt) return;
+  var shadow = wrap.querySelector('.vinyl-shadow');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---- kleine Quaternion-Mathematik ----
+  function qMul(a, b) {
+    return [
+      a[0] * b[0] - a[1] * b[1] - a[2] * b[2] - a[3] * b[3],
+      a[0] * b[1] + a[1] * b[0] + a[2] * b[3] - a[3] * b[2],
+      a[0] * b[2] - a[1] * b[3] + a[2] * b[0] + a[3] * b[1],
+      a[0] * b[3] + a[1] * b[2] - a[2] * b[1] + a[3] * b[0]
+    ];
+  }
+  function qAxis(x, y, z, ang) {
+    var l = Math.hypot(x, y, z) || 1, s = Math.sin(ang / 2);
+    return [Math.cos(ang / 2), x / l * s, y / l * s, z / l * s];
+  }
+  function qNorm(q) { var l = Math.hypot(q[0], q[1], q[2], q[3]); return q.map(function (v) { return v / l; }); }
+  function qSlerp(a, b, t) {
+    var d = a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3];
+    if (d < 0) { b = b.map(function (v) { return -v; }); d = -d; }
+    if (d > 0.9995) return qNorm(a.map(function (v, i) { return v + (b[i] - v) * t; }));
+    var th = Math.acos(d), s = Math.sin(th);
+    var wa = Math.sin((1 - t) * th) / s, wb = Math.sin(t * th) / s;
+    return a.map(function (v, i) { return v * wa + b[i] * wb; });
+  }
+  function qMat(q) { // 3x3, Zeilen
+    var w = q[0], x = q[1], y = q[2], z = q[3];
+    return [
+      [1 - 2 * (y * y + z * z), 2 * (x * y - w * z), 2 * (x * z + w * y)],
+      [2 * (x * y + w * z), 1 - 2 * (x * x + z * z), 2 * (y * z - w * x)],
+      [2 * (x * z - w * y), 2 * (y * z + w * x), 1 - 2 * (x * x + y * y)]
+    ];
+  }
+  var D = Math.PI / 180;
+  // Ausgangslage wie im CSS: rotateX(22) rotateY(-16) rotateZ(-6)
+  var q0 = qMul(qMul(qAxis(1, 0, 0, 22 * D), qAxis(0, 1, 0, -16 * D)), qAxis(0, 0, 1, -6 * D));
+  var q = q0.slice();
+
+  // Licht (Bildschirm-Koordinaten: x rechts, y unten, z zum Betrachter)
+  var L = (function () { var v = [-0.45, -0.75, 0.6], l = Math.hypot(v[0], v[1], v[2]); return v.map(function (c) { return c / l; }); })();
+  var H = (function () { var v = [L[0], L[1], L[2] + 1], l = Math.hypot(v[0], v[1], v[2]); return v.map(function (c) { return c / l; }); })();
+
+  function render() {
+    var m = qMat(q);
+    tilt.style.transform = 'matrix3d(' + [
+      m[0][0], m[1][0], m[2][0], 0,
+      m[0][1], m[1][1], m[2][1], 0,
+      m[0][2], m[1][2], m[2][2], 0,
+      0, 0, 0, 1
+    ].map(function (v) { return v.toFixed(5); }).join(',') + ')';
+
+    // Normale der Vorderseite (Rückseite = Gegenrichtung)
+    var n = [m[0][2], m[1][2], m[2][2]];
+    var nl = n[0] * L[0] + n[1] * L[1] + n[2] * L[2];
+    var nh = n[0] * H[0] + n[1] * H[1] + n[2] * H[2];
+    var front = n[2] >= 0;
+    var diffuse = Math.max(0, front ? nl : -nl);
+    var spec = Math.max(0, front ? nh : -nh);
+
+    // Halbvektor in die Ebene der Platte projizieren -> Richtung des Glanzstreifens auf den Rillen
+    var hx = m[0][0] * H[0] + m[1][0] * H[1] + m[2][0] * H[2];
+    var hy = m[0][1] * H[0] + m[1][1] * H[1] + m[2][1] * H[2];
+    var ang = Math.atan2(hy, hx) / D + 90; // conic-gradient: 0deg = oben, im Uhrzeigersinn
+    var inPlane = Math.min(1, Math.hypot(hx, hy) * 1.6);
+
+    var st = tilt.style;
+    st.setProperty('--sa', ang.toFixed(1) + 'deg');
+    st.setProperty('--sheen', (0.35 + 0.65 * inPlane).toFixed(3));
+    st.setProperty('--sab', (-ang).toFixed(1) + 'deg'); // Rückseite ist gespiegelt
+    st.setProperty('--shade', (0.55 * (1 - Math.max(0, nl))).toFixed(3));
+    st.setProperty('--shade-b', (0.55 * (1 - Math.max(0, -nl))).toFixed(3));
+    st.setProperty('--gxb', (50 - hx * 40).toFixed(1) + '%');
+    st.setProperty('--glow', (0.18 * Math.pow(spec, 6)).toFixed(3));
+    st.setProperty('--gx', (50 + hx * 40).toFixed(1) + '%');
+    st.setProperty('--gy', (50 + hy * 40).toFixed(1) + '%');
+
+    // Schatten: Umriss der Platte, vom Licht weg auf den Hintergrund geworfen
+    if (shadow) {
+      shadow.style.transform = 'translate(' + (-L[0] * 16).toFixed(1) + '%,' + (-L[1] * 16).toFixed(1) + '%) matrix(' +
+        [m[0][0], m[1][0], m[0][1], m[1][1], 0, 0].map(function (v) { return v.toFixed(4); }).join(',') + ')';
+      shadow.style.opacity = (0.55 + 0.45 * Math.abs(m[2][2])).toFixed(3);
+    }
+  }
+
+  render();
+  if (reduce) return;
+
+  // ---- Ziehen mit Schwung ----
+  var dragging = false, lastX = 0, lastY = 0, lastT = 0, vx = 0, vy = 0, idle = 0, running = false;
+  var SENS = 0.6 * D; // Grad pro Pixel
+
+  function rotateBy(dx, dy) {
+    var ang = Math.hypot(dx, dy) * SENS;
+    if (ang < 1e-5) return;
+    q = qNorm(qMul(qAxis(-dy, dx, 0, ang), q));
+  }
+
+  function loop(t) {
+    if (!dragging) {
+      if (Math.abs(vx) + Math.abs(vy) > 0.02) {
+        rotateBy(vx, vy);
+        vx *= 0.94; vy *= 0.94;
+        idle = t;
+      } else if (t - idle > 1400) {
+        q = qSlerp(q, q0, 0.045); // sanft zurück in die Ausgangslage
+      }
+    }
+    render();
+    var d = Math.abs(q[0] * q0[0] + q[1] * q0[1] + q[2] * q0[2] + q[3] * q0[3]);
+    if (dragging || Math.abs(vx) + Math.abs(vy) > 0.02 || d < 0.99999) {
+      requestAnimationFrame(loop);
+    } else {
+      q = q0.slice(); render(); running = false;
+    }
+  }
+  function start() { if (!running) { running = true; requestAnimationFrame(loop); } }
+
+  wrap.addEventListener('pointerdown', function (e) {
+    dragging = true; vx = vy = 0;
+    lastX = e.clientX; lastY = e.clientY; lastT = performance.now();
+    wrap.classList.add('is-dragging');
+    wrap.setPointerCapture(e.pointerId);
+    start();
+  });
+  wrap.addEventListener('pointermove', function (e) {
+    if (!dragging) return;
+    var dx = e.clientX - lastX, dy = e.clientY - lastY, now = performance.now();
+    rotateBy(dx, dy);
+    var dt = Math.max(8, now - lastT);
+    vx = dx / dt * 16; vy = dy / dt * 16; // Pixel pro Frame
+    lastX = e.clientX; lastY = e.clientY; lastT = now;
+  });
+  function end() {
+    if (!dragging) return;
+    dragging = false; idle = performance.now();
+    wrap.classList.remove('is-dragging');
+    if (performance.now() - lastT > 80) { vx = vy = 0; }
+  }
+  wrap.addEventListener('pointerup', end);
+  wrap.addEventListener('pointercancel', end);
 })();

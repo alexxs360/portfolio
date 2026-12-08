@@ -361,9 +361,14 @@ img.plain{background:transparent}
 
 /* ---------- Startseite: Schallplatte ---------- */
 .hero{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(24px,4vw,64px)}
-.vinyl{--size:clamp(240px,25vw,420px);width:var(--size);aspect-ratio:1;perspective:1400px;margin:calc(var(--size) * -.3) clamp(0px,2vw,40px) calc(var(--size) * -.22) 0}
 .hero-text h1{max-width:17ch}
-.vinyl-tilt{position:relative;width:100%;height:100%;transform-style:preserve-3d;transform:rotateX(calc(22deg + var(--ry,0deg))) rotateY(calc(-16deg + var(--rx,0deg))) rotateZ(-6deg);transition:transform .6s cubic-bezier(.2,.7,.2,1);animation:vinyl-float 7s ease-in-out infinite}
+.vinyl{--size:clamp(240px,25vw,420px);position:relative;width:var(--size);aspect-ratio:1;perspective:1400px;margin:calc(var(--size) * -.3) clamp(0px,2vw,40px) calc(var(--size) * -.22) 0;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;animation:vinyl-float 7s ease-in-out infinite}
+.vinyl.is-dragging{cursor:grabbing}
+.vinyl-tilt{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(22deg) rotateY(-16deg) rotateZ(-6deg)}
+.vinyl-face,.vinyl-edge{position:absolute;inset:0;border-radius:50%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.vinyl-front{transform:translateZ(3px)}
+.vinyl-back{transform:translateZ(-4.5px) rotateY(180deg)}
+.vinyl-edge{background:#0b0b0c;transform:translateZ(var(--z));backface-visibility:visible;-webkit-backface-visibility:visible;box-shadow:inset 0 0 0 1px #2a2a2e}
 .vinyl-disc{position:absolute;inset:0;border-radius:50%;
   background:
     radial-gradient(circle,transparent 0 33%,rgba(255,255,255,.06) 33.4%,transparent 34.2%),
@@ -376,16 +381,23 @@ img.plain{background:transparent}
   box-shadow:0 0 0 2px rgba(0,0,0,.25)}
 .vinyl-label .mono{font-size:calc(var(--size) * .085);color:#161616;text-shadow:.07em .06em 0 rgba(74,20,242,.55);transform:translateY(-.5em)}
 .vinyl-label .mono .dot{background:#161616}
-.vinyl-sheen{position:absolute;inset:0;border-radius:50%;pointer-events:none;mix-blend-mode:screen;
-  background:conic-gradient(from 20deg,transparent 0 6%,rgba(255,255,255,.16) 11%,transparent 18% 50%,rgba(255,255,255,.12) 57%,transparent 64%);
+/* Licht: wird per JS aus der Lage der Platte berechnet */
+.vinyl-shade,.vinyl-sheen{position:absolute;inset:0;border-radius:50%;pointer-events:none}
+.vinyl-shade{background:#000;opacity:var(--shade,.15)}
+.vinyl-back .vinyl-shade{opacity:var(--shade-b,.5)}
+.vinyl-back .vinyl-sheen{--sa:var(--sab,30deg);--gx:var(--gxb,60%)}
+.vinyl-sheen{mix-blend-mode:screen;opacity:var(--sheen,1);
+  background:
+    radial-gradient(circle at var(--gx,40%) var(--gy,35%),rgba(255,255,255,var(--glow,.05)),transparent 55%),
+    conic-gradient(from calc(var(--sa,30deg) - 13deg),rgba(255,255,255,.2) 0,transparent 3.6%,transparent 46.4%,rgba(255,255,255,.2) 50%,transparent 53.6%,transparent 96.4%,rgba(255,255,255,.2) 100%);
   -webkit-mask:radial-gradient(circle,transparent 0 17%,#000 17.5% 98%,transparent 99%);mask:radial-gradient(circle,transparent 0 17%,#000 17.5% 98%,transparent 99%)}
-.vinyl-shadow{position:absolute;inset:6%;border-radius:50%;background:rgba(0,0,0,.65);filter:blur(28px);transform:translateZ(-40px) translate(4%,10%)}
-.vinyl-arm{position:absolute;right:-16%;top:-8%;width:34%;transform:translateZ(18px);filter:drop-shadow(-6px 14px 10px rgba(0,0,0,.55));pointer-events:none}
+.vinyl-shadow{position:absolute;inset:4%;border-radius:50%;background:rgba(0,0,0,.72);filter:blur(26px);transform:translate(6%,14%)}
+.vinyl-arm{position:absolute;right:-16%;top:-8%;width:34%;transform:translateZ(18px);backface-visibility:hidden;-webkit-backface-visibility:hidden;filter:drop-shadow(-6px 14px 10px rgba(0,0,0,.55));pointer-events:none}
 @keyframes vinyl-spin{to{transform:rotate(360deg)}}
 @keyframes vinyl-float{0%,100%{translate:0 0}50%{translate:0 -8px}}
 @media (max-width:860px){
   .hero{grid-template-columns:1fr}
-  .vinyl{--size:min(300px,70vw);justify-self:center;margin:24px 0 0}
   .hero-text h1{max-width:none}
+  .vinyl{--size:min(300px,70vw);justify-self:center;margin:24px 0 0}
 }
-@media (prefers-reduced-motion:reduce){.vinyl-disc,.vinyl-tilt{animation:none}}
+@media (prefers-reduced-motion:reduce){.vinyl-disc,.vinyl{animation:none}}
